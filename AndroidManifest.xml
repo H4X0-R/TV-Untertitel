@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hinweis: build.sh nutzt die Android-23-Plattform aus den Ubuntu-Paketen. Zwei Attribute, die es
+     erst seit Android 10 gibt, stehen hier als Platzhalter und werden von patch_manifest.py ersetzt:
+     usesCleartextTraffic -> allowAudioPlaybackCapture, revisionCode -> foregroundServiceType (32 = mediaProjection) -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="de.tvtontest"
+    android:versionCode="1" android:versionName="1.0">
+  <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="29"/>
+  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+  <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+  <uses-feature android:name="android.software.leanback" android:required="false"/>
+  <application android:label="TV-Ton-Test" android:icon="@drawable/icon" android:banner="@drawable/banner"
+      android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false"
+      android:usesCleartextTraffic="true">
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
+        android:configChanges="keyboard|keyboardHidden|orientation|screenSize|navigation">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+        <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <service android:name=".CaptureService" android:exported="false" android:revisionCode="32"/>
+  </application>
+</manifest>
